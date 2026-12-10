@@ -1,0 +1,136 @@
+import type { Config } from 'tailwindcss';
+import forms from '@tailwindcss/forms';
+import containerQueries from '@tailwindcss/container-queries';
+
+const config: Config = {
+  darkMode: 'class',
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Duang2027 Daylight Pastel + Warm Espresso Ink tokens
+        oatmeal: '#f3ece4',
+        cream: '#fff8ee',
+        sky: '#bfe7ff',
+        rain: '#cfe0ea',
+        ink: '#4a2c24',
+        'ink-soft': '#7a5548',
+        'ink-muted': '#8a6a5e',
+        edge: '#f1d9c4',
+        pink: '#ff8fb3',
+        'pink-deep': '#e2668f',
+        'pink-pale': '#ffe0ea',
+        butter: '#ffd65c',
+        'butter-deep': '#e0a92a',
+        'butter-pale': '#fff1c2',
+        mint: '#9fe6cb',
+        'mint-deep': '#5fc4a0',
+        'mint-pale': '#dcf7ec',
+        skyb: '#9cd4f7',
+        'skyb-deep': '#4f9fd6',
+        'skyb-pale': '#dff2ff',
+
+        // Element colors
+        fire: '#ffa45c',
+        earth: '#e2b98c',
+        air: '#ffd65c',
+        water: '#8fcbf5',
+
+        // Remapped semantic & legacy aliases for daylight pastel legibility
+        surface: '#fff8ee',
+        'surface-container': '#ffffff',
+        'surface-container-high': '#fff1c2',
+        'surface-container-low': '#f3ece4',
+        'on-surface': '#4a2c24',
+        'on-surface-variant': '#7a5548',
+        primary: '#ff8fb3',
+        'on-primary': '#4a2c24',
+        'primary-container': '#ffe0ea',
+        'on-primary-container': '#4a2c24',
+        secondary: '#ffd65c',
+        'on-secondary': '#4a2c24',
+        'secondary-container': '#fff1c2',
+        'on-secondary-container': '#4a2c24',
+        tertiary: '#4f9fd6',
+        'on-tertiary': '#ffffff',
+        outline: '#4a2c24',
+        'outline-variant': '#f1d9c4',
+        error: '#a3214f',
+        'on-error': '#ffffff',
+        success: '#5fc4a0',
+        'on-success': '#4a2c24',
+        warning: '#e0a92a',
+        'on-warning': '#4a2c24',
+        'gold-tint': '#fff1c2',
+
+        'midnight-obsidian': '#f3ece4',
+        'indigo-slate': '#fff8ee',
+        'indigo-elevated': '#ffffff',
+        'muted-gold': '#e0a92a',
+        'warm-thai-gold': '#ffd65c',
+        'soft-ivory': '#4a2c24',
+        'cool-mist': '#7a5548',
+      },
+      borderRadius: {
+        sm: '8px',
+        DEFAULT: '12px',
+        md: '12px',
+        lg: '16px',
+        xl: '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        full: '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        section: '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        sans: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+        display: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+        headline: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+        title: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+        body: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+        label: ["'LINE Seed Sans TH'", "'Anuphan'", 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+  plugins: [forms, containerQueries],
+};
+
+export default config;
+

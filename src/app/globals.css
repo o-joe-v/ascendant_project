@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --cream: #fff8ee;
+    --oatmeal: #f3ece4;
+    --sky: #bfe7ff;
+    --rain: #cfe0ea;
+    --ink: #4a2c24;
+    --ink-soft: #7a5548;
+    --ink-muted: #8a6a5e;
+    --edge: #f1d9c4;
+    --dot: #ffdbe6;
+  }
+
+  body {
+    background-color: #f3ece4;
+    color: #4a2c24;
+    font-family: 'LINE Seed Sans TH', 'Anuphan', system-ui, sans-serif;
+  }
+}
+
+@keyframes horo-polka-drift {
+  0% {
+    background-position: 0px 0px, 11px 11px;
+  }
+  100% {
+    background-position: 22px 22px, -55px -55px;
+  }
+}
+
+@layer components {
+  .polka-canvas {
+    background-color: #fff8ee;
+    background-image:
+      radial-gradient(circle, rgba(255, 219, 230, 0.85) 2.5px, transparent 2.7px),
+      radial-gradient(circle, rgba(255, 219, 230, 0.6) 1.8px, transparent 2px);
+    background-size: 22px 22px, 66px 66px;
+    background-position: 0px 0px, 11px 11px;
+    animation: horo-polka-drift 18s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polka-canvas {
+      animation: none;
+    }
+  }
+
+  .horo-card {
+    @apply bg-[#fff8ee] border-[2.5px] border-[#4a2c24] rounded-[28px] shadow-[0_6px_0_#f1d9c4] overflow-hidden;
+  }
+
+  .horo-card-tab {
+    @apply px-5 py-3 border-b-[2.5px] border-[#4a2c24] font-extrabold text-[15px] text-[#4a2c24] flex items-center justify-between gap-2;
+  }
+
+  .tab-butter,
+  .horo-card-tab.tab-butter {
+    background-color: #ffd65c;
+  }
+
+  .tab-skyb,
+  .horo-card-tab.tab-skyb {
+    background-color: #9cd4f7;
+  }
+
+  .tab-mint,
+  .horo-card-tab.tab-mint {
+    background-color: #9fe6cb;
+  }
+
+  .tab-pink,
+  .horo-card-tab.tab-pink {
+    background-color: #ff8fb3;
+  }
+
+  .horo-btn-pink {
+    @apply bg-[#ff8fb3] text-[#4a2c24] border-[2.5px] border-[#4a2c24] rounded-[30px] font-extrabold shadow-[inset_0_-6px_0_#e2668f,0_5px_0_#f1d9c4] pb-[5px] active:translate-y-[3px] active:shadow-[inset_0_-3px_0_#e2668f,0_2px_0_#f1d9c4] transition-transform;
+  }
+
+  .horo-pill {
+    @apply inline-flex items-center gap-1.5 px-3.5 h-[38px] rounded-[19px] bg-[#fff8ee] border-[2.5px] border-[#4a2c24] text-[#4a2c24] font-extrabold text-[14px] shadow-[0_4px_0_#f1d9c4] active:translate-y-[2px] active:shadow-[0_2px_0_#f1d9c4] transition-transform;
+  }
+
+  .horo-in {
+    @apply bg-white border-[2.5px] border-[#4a2c24] rounded-[16px] px-3.5 py-2.5 text-[#4a2c24] placeholder:text-[#8a6a5e] font-bold shadow-[0_3px_0_#f1d9c4] focus:outline-none focus:border-[#4a2c24] focus:ring-2 focus:ring-[#4f9fd6];
+  }
+
+  .horo-coin {
+    @apply inline-flex items-center justify-center rounded-full border-[2.5px] border-[#4a2c24] font-extrabold tabular-nums text-[#4a2c24];
+  }
+
+  .horo-dashed {
+    @apply border-dashed border-[#f1d9c4];
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ece4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 44, 36, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 44, 36, 0.45);
+}
