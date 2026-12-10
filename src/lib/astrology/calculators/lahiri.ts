@@ -63,7 +63,7 @@ export function computeLocalSunriseStr(
   return `${hh}:${mm}`;
 }
 
-function getTropicalLongitudeAt(bodyId: PlanetId, date: Date): number {
+export function getTropicalLongitudeAt(bodyId: PlanetId, date: Date): number {
   const astroTime = Astronomy.MakeTime(date);
   const jd = dateToJulianDay(date);
   const T = (jd - 2451545.0) / 36525.0;
@@ -98,6 +98,15 @@ function getTropicalLongitudeAt(bodyId: PlanetId, date: Date): number {
     default:
       return 0;
   }
+}
+
+/**
+ * Lightweight single-planet Lahiri sidereal longitude (0..360°) at a UTC Date.
+ * Avoids sunrise & ascendant overhead during multi-date transit scans.
+ */
+export function getLahiriLongitudeAt(bodyId: PlanetId, utcDate: Date): number {
+  const ayanamsaDeg = getLahiriAyanamsaDeg(utcDate);
+  return normalizeDegrees(getTropicalLongitudeAt(bodyId, utcDate) - ayanamsaDeg);
 }
 
 export function computeSphericalAscendantTropical(
@@ -155,4 +164,3 @@ export function calculateLahiriEphemeris(
     planets,
   };
 }
-

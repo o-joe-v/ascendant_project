@@ -12,6 +12,7 @@ import { ActiveTabId, HoroWorkspace } from '@/components/HoroWorkspace';
 const VALID_TABS: readonly ActiveTabId[] = [
   'natal',
   'character',
+  'highlights',
   'yearly',
   'transit',
   'matrix',

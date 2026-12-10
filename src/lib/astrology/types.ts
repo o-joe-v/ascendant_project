@@ -212,3 +212,68 @@ export interface NatalChartResult {
   monthlyForecasts: MonthlyForecastItem[];
 }
 
+
+export type HighlightPeriod = 'weekly' | 'monthly' | 'yearly';
+
+export type HighlightCategory =
+  | 'major_ingress'
+  | 'rahu_highlight'
+  | 'ascendant_power'
+  | 'high_power_dignity'
+  | 'major_transit'
+  | 'fast_transit';
+
+export type HighlightImpactLevel = 'major' | 'high' | 'notable';
+
+export type HighlightTone = 'opportunity' | 'transformative' | 'caution';
+
+export type HighlightEventStatus = 'active' | 'upcoming' | 'recent';
+
+export interface TransitHighlightEvent {
+  id: string;
+  planetId: PlanetId;
+  planetLabelTh: string;
+  category: HighlightCategory;
+  categoryLabelTh: string;
+  impactLevel: HighlightImpactLevel;
+  tone: HighlightTone;
+  status: HighlightEventStatus;
+  titleTh: string;
+  subtitleTh: string;
+  badgeTh: string;
+  isIngressInWindow: boolean;
+  fromRasi?: ZodiacIndex;
+  toRasi: ZodiacIndex;
+  house: number;
+  houseNameTh: string;
+  dignities: DignityType[];
+  isHighPower: boolean;
+  taksaTransitRole?: TaksaRoleKey;
+  eventDate?: string;        // YYYY-MM-DD exact ingress date when moving into sign
+  startDate: string;         // YYYY-MM-DD when the planet enters this sign/house
+  endDate: string;           // YYYY-MM-DD when the planet leaves this sign/house
+  durationDays: number;
+  durationLabelTh: string;
+  progressPercent?: number;  // 0..100 when status === 'active'
+  affectedAreasTh: string[];
+  impactSummaryTh: string;
+  lifeEffectsTh: string[];
+  adviceTh: string;
+  priorityScore: number;
+}
+
+export interface TransitHighlightsBundle {
+  period: HighlightPeriod;
+  anchorDate: string;
+  windowStartDate: string;
+  windowEndDate: string;
+  windowLabelTh: string;
+  summaryTh: string;
+  events: TransitHighlightEvent[];
+  counts: {
+    total: number;
+    major: number;
+    activeNow: number;
+    upcoming: number;
+  };
+}

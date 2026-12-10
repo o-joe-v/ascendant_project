@@ -5,6 +5,7 @@ import {
   dateToJulianDay,
   EphemerisSnapshot,
   calculateLahiriEphemeris,
+  getTropicalLongitudeAt,
   parseBangkokDateTimeToUtc,
   RawEphemerisPoint,
 } from './lahiri';
@@ -56,6 +57,18 @@ export function computeThaiSuriyayatraKetu(utcDate: Date): { longitude: number; 
     longitude,
     speedDegPerDay: -360 / 679.544,
   };
+}
+
+/**
+ * Lightweight single-planet Suriyayatra sidereal longitude (0..360°) at a UTC Date.
+ * Used for fast multi-date transit scanning without sunrise/ascendant overhead.
+ */
+export function getSuriyayatraLongitudeAt(bodyId: PlanetId, utcDate: Date): number {
+  if (bodyId === '9') {
+    return computeThaiSuriyayatraKetu(utcDate).longitude;
+  }
+  const suriyaAyanamsa = getSuriyayatraAyanamsaDeg(utcDate);
+  return normalizeDegrees(getTropicalLongitudeAt(bodyId, utcDate) - suriyaAyanamsa);
 }
 
 /**
@@ -151,4 +164,3 @@ export function calculateSuriyayatraEphemeris(
     planets,
   };
 }
-

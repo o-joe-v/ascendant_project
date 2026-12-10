@@ -27,8 +27,9 @@ import { CharacterPortraitPanel } from './panels/CharacterPortraitPanel';
 import { HoroscopeBookModal } from './panels/HoroscopeBookModal';
 import { AiDeepReadingCard } from './panels/AiDeepReadingCard';
 import { ShareCardStudio } from './panels/ShareCardStudio';
+import { TransitHighlightsPanel } from './panels/TransitHighlightsPanel';
 
-export type ActiveTabId = 'natal' | 'character' | 'yearly' | 'transit' | 'matrix' | 'share';
+export type ActiveTabId = 'natal' | 'character' | 'highlights' | 'yearly' | 'transit' | 'matrix' | 'share';
 
 export interface HoroWorkspaceProps {
   initialInput: BirthInput;
@@ -42,6 +43,7 @@ type ChartViewStyle = 'wheel' | 'grid';
 const NAV_TABS: { id: ActiveTabId; emoji: string; label: string }[] = [
   { id: 'natal', emoji: '✨', label: 'ดวงของฉัน' },
   { id: 'character', emoji: '🪞', label: 'ลักษณะคนนี้' },
+  { id: 'highlights', emoji: '⚡', label: 'ไฮไลต์' },
   { id: 'yearly', emoji: '📈', label: 'ทั้งปี' },
   { id: 'transit', emoji: '🌙', label: 'ทีละเดือน' },
   { id: 'matrix', emoji: '🪐', label: 'ผังดาว' },
@@ -1410,6 +1412,23 @@ export function HoroWorkspace({
                 )}
 
                 {/* =============================================================
+                    TAB: ไฮไลต์ (Weekly / Monthly / Yearly Transit Highlights)
+                   ============================================================= */}
+                {activeTab === 'highlights' && (
+                  <div role="tabpanel">
+                    <TransitHighlightsPanel
+                      chart={chart}
+                      onJumpToTransitDate={(isoDate) => {
+                        setTransitDateDraft(isoDate);
+                        setCommittedInput((prev) => ({ ...prev, transitDate: isoDate }));
+                        setActiveTab('transit');
+                        showToast(`อัปเดตผังดาวจรเป็นวันที่ ${isoDate} แล้ว ✨`);
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* =============================================================
                     TAB 3: ทั้งปี (Yearly Fortune Curve + Best/Caution + 12 Months)
                    ============================================================= */}
                 {activeTab === 'yearly' && (
@@ -1756,7 +1775,7 @@ export function HoroWorkspace({
             aria-label="แถบเมนูดูดวงด้านล่าง"
             className="tabs lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fff8ee] border-t-[2.5px] border-[#4a2c24] px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
           >
-            <div className="max-w-[560px] mx-auto grid grid-cols-6 gap-0.5">
+            <div className="max-w-[600px] mx-auto grid grid-cols-7 gap-0.5">
               {NAV_TABS.map((tab) => {
                 const isSelected = activeTab === tab.id;
                 return (

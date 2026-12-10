@@ -206,3 +206,10 @@ export * from './constants/provinces';
 export * from './constants/glossary';
 
 
+export {
+  calculateTransitHighlights,
+  addDaysIso,
+  formatThaiDateShort,
+  formatDurationThai,
+  getHighlightPeriodWindow,
+} from './analyzers/transit-highlights';
